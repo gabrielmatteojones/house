@@ -1,0 +1,31 @@
+---
+layout: default
+title: Presenze
+permalink: /timbra/
+---
+<h1>Presenze</h1>
+<div class="row"><button class="btn" onclick="Timbra.open()">Timbra</button><button class="btn ghost" onclick="pdf()">Scarica PDF</button><button class="btn ghost" onclick="esporta()">Esporta JSON</button><label class="btn ghost">Importa JSON<input type="file" id="imp" accept=".json" hidden></label></div>
+<div id="tot" class="grid"></div><p id="agg" class="muted"></p>
+<table><thead><tr><th>Data</th><th>Luogo</th><th>Entrata</th><th>Uscita</th><th>Ore</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const L=()=>Store.get().filter(r=>!r.eliminato).sort((a,b)=>b.entrata.localeCompare(a.entrata));
+const anom=r=>ore(r)>14, assente=r=>/assenza/i.test(r.note), tardi=r=>r.luogo=='Scuola'&&!assente(r)&&(hm(r.entrata)>'08:40'||/ritardo/i.test(r.note));
+function stats(){const t={};let rit=0,ass=0;L().forEach(r=>{if(assente(r)){ass++;return}if(anom(r))return;t[r.luogo]=(t[r.luogo]||0)+ore(r);if(tardi(r))rit++});return{t,rit,ass}}
+function draw(){const s=stats();
+ $('tot').innerHTML=Object.entries(s.t).map(([k,v])=>`<div class="card"><h3>${k}</h3>${v.toFixed(1)} ore</div>`).join('');
+ $('agg').textContent=`Ritardi: ${s.rit} · Assenze: ${s.ass}`;
+ $('rows').innerHTML=L().map(r=>`<tr><td>${r.data}</td><td>${r.luogo}</td><td>${hm(r.entrata)}</td><td>${r.uscita?hm(r.uscita):'<span class=tag>aperta</span>'}</td><td>${anom(r)?'<span class=tag>anomala</span>':ore(r).toFixed(1)}</td><td>${(r.note||'').replace(/</g,'&lt;')}</td></tr>`).join('')}
+document.addEventListener('reg',draw);draw();
+function esporta(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({versione:1,registrazioni:Store.get()},null,1)]));a.download='presenze.json';a.click()}
+$('imp').onchange=async e=>{const j=JSON.parse(await e.target.files[0].text());Store.merge(j.registrazioni||j);Sync.push();draw()};
+async function pdf(){const{jsPDF}=window.jspdf,p=new jsPDF(),s=stats();
+ const bg=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/assets/img/carta-intestata.png'});
+ const page=()=>{if(bg)p.addImage(bg,'PNG',0,0,210,297);else{p.setFillColor(20,31,92);p.rect(0,0,210,26,'F');p.setTextColor(255);p.setFontSize(18);p.text('JonesHouse 18F · Report presenze',14,16);p.setTextColor(0)}};
+ page();let y=40;p.setFontSize(11);
+ p.text('Generato il '+new Date().toLocaleDateString('it-IT'),14,y);y+=8;
+ Object.entries(s.t).forEach(([k,v])=>{p.text(`${k}: ${v.toFixed(1)} ore`,14,y);y+=6});
+ p.text(`Ritardi: ${s.rit}   Assenze: ${s.ass}`,14,y);y+=10;p.setFontSize(9);
+ L().forEach(r=>{if(y>280){p.addPage();page();y=40}p.text(`${r.data}  ${r.luogo}  ${hm(r.entrata)}-${r.uscita?hm(r.uscita):'--'}  ${anom(r)?'ANOMALA':ore(r).toFixed(1)+'h'}  ${(r.note||'').split('\n')[0].slice(0,50)}`,14,y);y+=5});
+ p.save('report-presenze.pdf')}
+</script>

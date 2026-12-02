@@ -1,0 +1,15 @@
+---
+permalink: /calendario.ics
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//JonesHouse 18F//IT
+X-WR-CALNAME:JonesHouse 18F
+{% for ev in site.data.eventi %}BEGIN:VEVENT
+UID:jh18f-{{ ev.d | date: "%Y%m%d" }}-{{ forloop.index }}@joneshouse
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:{{ ev.d | date: "%Y%m%d" }}
+DTEND;VALUE=DATE:{% if ev.e %}{{ ev.e | date: "%Y%m%d" }}{% else %}{{ ev.d | date: "%Y%m%d" }}{% endif %}
+SUMMARY:{{ ev.t }}
+END:VEVENT
+{% endfor %}END:VCALENDAR

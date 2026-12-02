@@ -1,18 +1,11 @@
 ---
 layout: default
-title: Link
-kicker: Raccolte
-lead: Salva un indirizzo e il portale legge titolo, descrizione e immagine.
+title: Link Save
 permalink: /link/
-script: link
 ---
-<div class="toolbar">
-  <form class="quick" id="quick">
-    <input type="text" id="qin" placeholder="Incolla qui un link" aria-label="Link da salvare" required>
-    <button class="btn" type="submit">Salva link</button>
-  </form>
-  <input type="search" id="q" placeholder="Cerca nei link" aria-label="Cerca nei link">
-</div>
-<div class="chips-row" id="tags"></div>
-<div class="grid g-cards" id="grid"></div>
-<div class="empty" id="none" hidden><h3>Nessun link</h3>Incolla un indirizzo qui sopra per salvare il primo.</div>
+<h1>Link Save</h1><div class="row"><input id="u" placeholder="https://..."><input id="t" placeholder="Titolo"><button class="btn" onclick="add()">Salva</button></div><table id="l"></table>
+<script>
+let X=JSON.parse(localStorage.getItem('jh18f-link')||'[]');
+const dr=()=>{localStorage.setItem('jh18f-link',JSON.stringify(X));$('l').innerHTML=X.map((x,i)=>`<tr><td><a href="${x.u}" target="_blank" rel="noopener">${x.t||x.u}</a></td><td><button class="btn ghost sm" onclick="X.splice(${i},1);dr()">✕</button></td></tr>`).join('')};
+function add(){if(/^https?:\/\//.test($('u').value)){X.unshift({u:$('u').value,t:$('t').value});$('u').value=$('t').value='';dr()}}dr();
+</script>

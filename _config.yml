@@ -1,18 +1,5 @@
-title: Jones House
-description: Portale privato di Gabriel Jones
-lang: it
+title: JonesHouse 18F
 timezone: Europe/Rome
-markdown: kramdown
-exclude:
-  - README.md
-  - netlify
-  - netlify.toml
-  - package.json
-  - package-lock.json
-  - node_modules
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - .env
-  - .env.example
-  - _archivio
+lang: it
+exclude: [netlify, package.json, Gemfile, Gemfile.lock]
+# Nessuna chiave qui: sono variabili d'ambiente su Netlify (SITE_PASSWORD, OPENAI_API_KEY, OPENAI_MODEL)

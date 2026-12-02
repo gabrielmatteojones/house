@@ -1,7 +1,0 @@
-_site/
-.jekyll-cache/
-.sass-cache/
-node_modules/
-.netlify/
-Gemfile.lock
-.env

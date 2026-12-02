@@ -1,0 +1,13 @@
+---
+layout: default
+title: Orario
+permalink: /orario/
+---
+<h1>Orario</h1><p class="muted">Lun–Gio 8:40–12:40 e 13:40–16:40 · Ven 8:40–13:40 (12:40 per 3ª–4ª). Scrivi le materie nelle celle: si salvano da sole.</p>
+<table id="o"></table>
+<script>
+const G=['Lun','Mar','Mer','Gio','Ven'],H=['8:40','9:40','10:40','11:40','13:40','14:40','15:40'];
+let M=JSON.parse(localStorage.getItem('jh18f-orario')||'{}');
+$('o').innerHTML='<tr><th></th>'+G.map(g=>`<th>${g}</th>`).join('')+'</tr>'+H.map((h,i)=>`<tr><th>${h}</th>`+G.map((g,j)=>`<td><input data-k="${i}-${j}" value="${M[i+'-'+j]||''}"></td>`).join('')+'</tr>').join('');
+$('o').oninput=e=>{M[e.target.dataset.k]=e.target.value;localStorage.setItem('jh18f-orario',JSON.stringify(M))};
+</script>

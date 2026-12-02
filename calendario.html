@@ -2,42 +2,14 @@
 layout: default
 title: Calendario
 permalink: /calendario/
-styles: [calendar]
-nohero: true
-wide: true
-scripts: [calendar-lib]
-script: calendar
 ---
-<section class="jcal" id="cal">
-  <div class="cal-bar cal-card">
-    <div class="cal-nav">
-      <button class="btn ghost sm" id="c-today" type="button">Oggi</button>
-      <button class="icon-btn" id="c-prev" type="button" aria-label="Precedente" title="Precedente (←)">‹</button>
-      <button class="icon-btn" id="c-next" type="button" aria-label="Successivo" title="Successivo (→)">›</button>
-    </div>
-    <h1 class="cal-title" id="c-title" aria-live="polite"></h1>
-    <span class="sp"></span>
-    <input type="search" id="c-q" placeholder="Cerca eventi" aria-label="Cerca eventi">
-    <div class="jseg" id="c-views" role="group" aria-label="Vista">
-      <button type="button" data-v="giorno">Giorno</button>
-      <button type="button" data-v="settimana">Settimana</button>
-      <button type="button" data-v="mese">Mese</button>
-      <button type="button" data-v="agenda">Agenda</button>
-    </div>
-    <button class="btn ghost sm" id="c-newlez" type="button" title="Nuova lezione (L)">Nuova lezione</button>
-    <button class="btn go sm" data-new type="button">Nuovo evento</button>
-  </div>
-  <div class="cal-liv" id="c-liv" aria-label="Cosa mostrare"></div>
-
-  <div id="c-view" class="cal-view"></div>
-
-  <div class="cal-foot">
-    <span class="muted" style="font-size:13px">Lezioni, timbrature e orario si leggono dalle rispettive sezioni; l'esportazione .ics contiene solo i tuoi eventi.</span>
-    <span class="sp"></span>
-    <button class="btn ghost sm" id="c-export" type="button">Esporta .ics</button>
-    <button class="btn ghost sm" id="c-import" type="button">Importa .ics</button>
-    <input type="file" id="c-file" accept=".ics,text/calendar" hidden>
-  </div>
-  <button class="fab" data-new type="button" aria-label="Nuovo evento" title="Nuovo evento (N)">+</button>
-  <p class="cal-hint">Tasti: <b>N</b> nuovo evento · <b>L</b> nuova lezione · <b>T</b> oggi · <b>←</b> <b>→</b> precedente/successivo · <b>G</b> <b>S</b> <b>M</b> <b>A</b> cambia vista · <b>/</b> cerca</p>
-</section>
+<h1>Calendario</h1>
+<p>Abbonati da Outlook / Google Calendar / iPhone con questo URL (si aggiorna da solo a ogni deploy):<br><code id="u"></code></p>
+<table><tbody id="ev"></tbody></table>
+<script>
+$('u').textContent=location.origin+'/calendario.ics';
+const d=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
+Promise.all(['/calendario.ics','/assets/calendario-personale.ics'].map(u=>fetch(u).then(r=>r.ok?r.text():'').catch(()=>''))).then(a=>{
+ const ev=a.join('\n').split('BEGIN:VEVENT').slice(1).map(b=>{const g=k=>((b.match(new RegExp('\\n'+k+'[^:\\n]*:([^\\r\\n]*)'))||[])[1]||'');return{s:d(g('DTSTART')),t:g('SUMMARY')}}).filter(e=>e.s>=new Date().toISOString().slice(0,10)).sort((x,y)=>x.s.localeCompare(y.s));
+ $('ev').innerHTML=ev.map(e=>`<tr><td>${e.s}</td><td>${e.t}</td></tr>`).join('')||'<tr><td>Nessun evento futuro</td></tr>'});
+</script>
