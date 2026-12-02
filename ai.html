@@ -1,15 +1,7 @@
 ---
 layout: default
-title: Assistente AI
+title: Assistente
 permalink: /ai/
+script: ai
 ---
-<h1>Assistente</h1><div id="c" class="muted"></div><div class="row"><input id="q" placeholder="Chiedi di presenze, appunti, calendario…"><button class="btn" onclick="ask()">Invia</button></div>
-<script>
-const H=[];
-async function ask(){const q=$('q').value;if(!q)return;$('q').value='';$('c').innerHTML+=`<p><b>Tu:</b> ${q.replace(/</g,'&lt;')}</p>`;
- const ctx='Sei l\'assistente personale di JonesHouse 18F. Oggi: '+new Date().toLocaleDateString('it-IT')+'. Ultime presenze: '+JSON.stringify(Store.get().slice(0,15).map(r=>[r.data,r.luogo,r.note]));
- H.push({role:'user',content:q});
- const r=await fetch('/.netlify/functions/ai',{method:'POST',headers:Sync.h(),body:JSON.stringify({messages:[{role:'system',content:ctx},...H]})});
- const j=await r.json().catch(()=>({}));const t=j.choices?.[0]?.message?.content||'Errore: controlla OPENAI_API_KEY e SITE_PASSWORD su Netlify.';H.push({role:'assistant',content:t});
- const p=document.createElement('p');p.innerHTML='<b>AI:</b> ';p.append(t);$('c').append(p)}
-</script>
+<div class="card"><div id="chat"></div><textarea id="q" rows="2" style="width:100%" placeholder="Scrivi…"></textarea><button id="s">Invia</button></div>

@@ -1,4 +1,4 @@
 # JonesHouse 18F
-Deploy: collega la repo a Netlify. Variabili d'ambiente: SITE_PASSWORD, OPENAI_API_KEY, OPENAI_MODEL.
-Carta intestata: metti assets/img/carta-intestata.png (A4, 2480x3508). Poi: Presenze > Importa JSON.
-Blog: abilita Identity + Git Gateway su Netlify, poi /admin/.
+Deploy: collega il repo a Netlify, imposta le variabili di `.env.example`, fatto.
+Sicurezza: cookie HttpOnly firmato HMAC, blocco dopo 5 tentativi, intranet con password e cookie separati, CSP senza script inline, chiavi solo in variabili d'ambiente.
+Calendario: iscriviti da Outlook/Google a https://TUO-SITO/api/ics/<ICS_TOKEN>.

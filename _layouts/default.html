@@ -1,13 +1,4 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | default: "Home" }} · JonesHouse 18F</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/main.css"></head><body>
-<header class="site-header"><b>JonesHouse 18F</b>
-<a href="/">Home</a><a href="/timbra/">Presenze</a><a href="/orario/">Orario</a><a href="/calendario/">Calendario</a><a href="/palestra/">Palestra</a><a href="/link/">Link</a><a href="/ai/">AI</a>
-<button class="btn sm" onclick="Timbra.open()">Timbra</button></header>
-<main class="wrap">{{ content }}</main>
-<dialog id="tm"><h2>Timbra</h2><p id="tm-st" class="muted"></p>
-<select id="tm-l"><option>Scuola</option><option>Attività extrascolastica</option><option>Oratorio</option><option>Fit</option><option>Sviluppo</option></select>
-<p><input id="tm-n" placeholder="Note (facoltative)"></p>
-<div class="row"><button class="btn" id="tm-go" onclick="Timbra.go()"></button><button class="btn ghost sm" onclick="tm.close()">Chiudi</button></div></dialog>
-<script src="/assets/js/core.js"></script></body></html>
+<title>{{ page.title }} · JonesHouse 18F</title><link rel="stylesheet" href="/assets/css/app.css"></head>
+<body><header><a href="/"><b>JonesHouse 18F</b></a><nav><a href="/timbra/">Timbra</a><a href="/ai/">Assistente</a></nav></header>
+<main>{{ content }}</main>{% if page.script %}<script src="/assets/js/{{ page.script }}.js"></script>{% endif %}</body></html>

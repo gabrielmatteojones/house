@@ -1,5 +1,4 @@
 title: JonesHouse 18F
-timezone: Europe/Rome
 lang: it
-exclude: [netlify, package.json, Gemfile, Gemfile.lock]
-# Nessuna chiave qui: sono variabili d'ambiente su Netlify (SITE_PASSWORD, OPENAI_API_KEY, OPENAI_MODEL)
+timezone: Europe/Rome
+exclude: [README.md, netlify, package.json, node_modules, Gemfile.lock, .env, .env.example]
