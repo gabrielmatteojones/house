@@ -1,17 +1,28 @@
 [build]
   command = "bundle exec jekyll build"
   publish = "_site"
+
 [build.environment]
   JEKYLL_ENV = "production"
+
 [functions]
   directory = "netlify/functions"
+
+# Il portale è privato: nessun motore di ricerca, nessun frame esterno.
 [[headers]]
   for = "/*"
   [headers.values]
-    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer"
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "private, no-store"
+    Cache-Control = "private, max-age=0, must-revalidate"
+
+# --- Vecchi sotto-domini (facoltativo) --------------------------------------------------
+# Dopo aver aggiunto calendar.joneshouse.it e il dominio della webmail come «Domain aliases»
+# di QUESTO sito su Netlify, togli il commento e metti il dominio principale al posto di TUO-DOMINIO:
+# [[redirects]]
+#   from = "https://calendar.joneshouse.it/*"
+#   to = "https://TUO-DOMINIO/calendario/"
+#   status = 301
+#   force = true

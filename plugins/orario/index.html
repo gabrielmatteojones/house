@@ -1,0 +1,25 @@
+---
+layout: default
+title: Orario di scuola
+kicker: Didattica
+lead: La tua settimana in classe, ora per ora. Tocca una casella per inserire materia, classe, aula e quante ore consecutive dura.
+permalink: /orario/
+compact: true
+---
+<div class="split">
+  <aside class="panel or-side">
+    <h2 id="or-today-title">Oggi</h2>
+    <p class="muted" id="or-today-sub"></p>
+    <ul class="or-day" id="or-today"></ul>
+  </aside>
+  <div>
+    <div class="toolbar">
+      <span class="muted" id="or-summary"></span>
+      <span class="sp"></span>
+      <button class="btn ghost" id="or-clear" type="button">Svuota orario</button>
+      <button class="btn" id="or-xlsx" type="button">Scarica Excel</button>
+    </div>
+    <div class="chips-row" id="or-classi" hidden></div>
+    <div class="or-scroll"><div class="or-grid" id="or-grid"></div></div>
+  </div>
+</div>

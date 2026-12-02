@@ -1,16 +1,29 @@
-import { getStore } from '@netlify/blobs';
-export default async (req, ctx) => {
-  const col = ctx.params.col;
-  if (!/^[a-z0-9-]{1,32}$/.test(col)) return new Response('Nome non valido', { status: 400 });
-  const st = getStore('portale');
-  if (req.method === 'GET') return Response.json((await st.get(col, { type: 'json' })) || []);
-  if (req.method === 'PUT') {
-    if (req.headers.get('x-jh') !== '1') return new Response('CSRF', { status: 403 });
-    const t = await req.text();
-    if (t.length > 1e6) return new Response('Troppo grande', { status: 413 });
-    await st.set(col, JSON.stringify(JSON.parse(t)));
-    return new Response('ok');
+// Archivio dei dati del portale: una collezione JSON per nome, su Netlify Blobs.
+// GET  /api/data/<nome>  -> contenuto (o null se non esiste ancora)
+// PUT  /api/data/<nome>  -> sostituisce il contenuto
+import { getStore } from "@netlify/blobs";
+
+export default async (req, context) => {
+  const name = context.params.name;
+  if (!/^[a-z0-9_-]{1,40}$/.test(name || "")) {
+    return Response.json({ error: "Nome non valido" }, { status: 400 });
   }
-  return new Response('', { status: 405 });
+
+  const store = getStore("portale");
+
+  if (req.method === "GET") {
+    const data = await store.get(name, { type: "json" });
+    return Response.json(data ?? null, { headers: { "cache-control": "no-store" } });
+  }
+
+  if (req.method === "PUT") {
+    let body;
+    try { body = await req.json(); } catch { return Response.json({ error: "JSON non valido" }, { status: 400 }); }
+    await store.setJSON(name, body);
+    return Response.json({ ok: true });
+  }
+
+  return new Response("Metodo non consentito", { status: 405 });
 };
-export const config = { path: '/api/data/:col' };
+
+export const config = { path: "/api/data/:name" };
